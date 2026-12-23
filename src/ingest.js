@@ -4,9 +4,11 @@ import { PineconeStore } from "@langchain/pinecone";
 import { embeddings, pineconeIndex, namespace } from "./pinecone.js";
 
 const loader = new PDFLoader("data/company-policy.pdf");
-const docs = await loader.load();
+console.log("Loading policy PDF...");
 
-//console.log("Loaded documents:", docs);
+const docs = await loader.load();
+console.log(`Loaded ${docs.length} PDF pages.`);
+console.dir(docs, { depth: null });
 
 const splitter = new RecursiveCharacterTextSplitter({
   chunkSize: 1000,
@@ -14,8 +16,9 @@ const splitter = new RecursiveCharacterTextSplitter({
 });
 
 const chunks = await splitter.splitDocuments(docs);
-console.log("chunks created:", chunks);
+console.log(`Created ${chunks.length} text chunks.`);
+console.dir(chunks, { depth: null });
 
-await PineconeStore.fromDocuments( chunks, embeddings, { pineconeIndex, namespace })
-
-console.log("all data stored in vector DB")
+console.log("Storing chunks in Pinecone...");
+await PineconeStore.fromDocuments(chunks, embeddings, { pineconeIndex, namespace });
+console.log("Ingestion complete. Chunks are stored in Pinecone.");

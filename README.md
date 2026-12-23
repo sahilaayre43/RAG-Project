@@ -127,7 +127,7 @@ The Pinecone configuration is defined in `src/pinecone.js`:
 The LLM configuration is defined in `src/llm.js`.
 
 ## 🔮 Future Improvements
-
+git push -u origin master
 - Add an interactive terminal or web interface
 - Accept questions dynamically
 - Add source citations to answers
