@@ -1,6 +1,6 @@
 import getLlmResponse from "./llm.js";
 import { getVectorStore } from "./pinecone.js";
-let question = "How many unused leaves can a NovaByte employee carry forward?";
+let question = "What is NovaByte’s parental leave policy?";
 
 let vectorStore = await getVectorStore();
 
